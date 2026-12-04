@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200" viewBox="0 0 1000 1200" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="80" x2="860" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172635"/>
+      <stop offset=".52" stop-color="#0D151D"/>
+      <stop offset="1" stop-color="#080B0E"/>
+    </linearGradient>
+    <radialGradient id="blue-glow" cx="0" cy="0" r="1" gradientTransform="matrix(460 445 -360 372 670 446)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6DC8F3" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#6DC8F3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold-glow" cx="0" cy="0" r="1" gradientTransform="matrix(327 258 -223 282 276 815)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAC477" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#EAC477" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="desk" x1="159" y1="816" x2="844" y2="1032" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#223646"/>
+      <stop offset="1" stop-color="#111820"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="389" y1="691" x2="677" y2="858" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16344A"/>
+      <stop offset="1" stop-color="#0B131B"/>
+    </linearGradient>
+    <filter id="blur" x="106" y="106" width="788" height="1000" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="58"/>
+    </filter>
+    <filter id="shadow" x="222" y="620" width="590" height="553" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="32"/>
+    </filter>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" stroke="#D8E9F0" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1000v1200H0z"/>
+  <path fill="url(#grid)" d="M0 0h1000v1200H0z" opacity=".58"/>
+  <path fill="url(#blue-glow)" d="M0 0h1000v1200H0z"/>
+  <path fill="url(#gold-glow)" d="M0 0h1000v1200H0z"/>
+  <g opacity=".42" stroke="#A8D7FF">
+    <path d="M97 585h171v-72h116v-61h140"/>
+    <path d="M688 316h104v95h100"/>
+    <path d="M825 579h-87v-84h-49"/>
+    <path d="M118 705h93v-54h61"/>
+  </g>
+  <g fill="#77C9F4">
+    <circle cx="384" cy="452" r="5"/>
+    <circle cx="688" cy="316" r="5"/>
+    <circle cx="892" cy="411" r="5"/>
+    <circle cx="825" cy="579" r="5"/>
+    <circle cx="272" cy="651" r="5"/>
+  </g>
+  <circle cx="528" cy="489" r="302" fill="#6DC8F3" fill-opacity=".12" filter="url(#blur)"/>
+  <path d="M326 1198c12-175 100-282 208-282s197 107 209 282H326Z" fill="#111923"/>
+  <path d="M409 1005c31-63 76-97 125-97 51 0 96 34 127 97l43 193H365l44-193Z" fill="#263849"/>
+  <path d="M468 858c16 34 36 52 67 52s52-18 68-52l-14-87h-106l-15 87Z" fill="#B98469"/>
+  <path d="M438 628c0-104 41-170 99-170 64 0 108 66 108 170 0 91-46 171-108 171-59 0-99-80-99-171Z" fill="#C99477"/>
+  <path d="M431 649c-40-97-23-205 39-244 13 40 56 50 125 43 26-3 50-12 72-26 39 52 42 150 7 229l-21-26c2-48-2-83-19-108-54 25-122 17-179-12-2 48-4 86-24 144Z" fill="#11171D"/>
+  <path d="M455 633c15-12 34-15 50-8m59 0c17-8 36-5 51 7" stroke="#392E2A" stroke-linecap="round" stroke-width="8"/>
+  <path d="M503 715c17 12 39 12 56 0" stroke="#754D43" stroke-linecap="round" stroke-width="7"/>
+  <path d="M385 956c42-58 91-83 145-83s104 25 147 83l-62 73H442l-57-73Z" fill="#D6E4E9"/>
+  <path d="m443 930 87 90 89-90 53 89-42 179H433l-43-179 53-89Z" fill="#1C2A36"/>
+  <path d="m530 1019-23 51 23 128 25-128-25-51Z" fill="#EAC477"/>
+  <ellipse cx="517" cy="1146" rx="268" ry="37" fill="#000" fill-opacity=".36" filter="url(#shadow)"/>
+  <path d="M161 846h679l-69 222H230l-69-222Z" fill="url(#desk)" stroke="#A8D7FF" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M379 713h275a18 18 0 0 1 18 18v143H361V731a18 18 0 0 1 18-18Z" fill="#10171F" stroke="#A8D7FF" stroke-opacity=".34" stroke-width="3"/>
+  <path d="M379 730h275v125H379z" fill="url(#screen)"/>
+  <path d="M398 752h101m-101 22h71m-71 22h117m-117 22h84" stroke="#77C9F4" stroke-linecap="round" stroke-opacity=".74" stroke-width="5"/>
+  <path d="M352 874h329l42 35H310l42-35Z" fill="#263A49" stroke="#A8D7FF" stroke-opacity=".38" stroke-width="2"/>
+  <path d="M477 885h78" stroke="#EAC477" stroke-linecap="round" stroke-opacity=".7" stroke-width="4"/>
+  <path d="M212 878c34-25 57-29 85-16l29 13-38 77-46-19-30-55Z" fill="#C99477"/>
+  <path d="m227 921 48-63 40 29-48 65-40-31Z" fill="#D8AA8D"/>
+  <circle cx="741" cy="864" r="51" fill="#EAC477" fill-opacity=".08" stroke="#EAC477" stroke-opacity=".55" stroke-width="2"/>
+  <circle cx="741" cy="864" r="32" fill="#0F171D" stroke="#77C9F4" stroke-opacity=".58" stroke-width="2"/>
+  <path d="M741 842v22l14 9" stroke="#EAC477" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M84 1104h832" stroke="#A8D7FF" stroke-opacity=".18"/>
+  <text x="84" y="1150" fill="#A8D7FF" fill-opacity=".78" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">DOHA · BUILD · LEARN</text>
+</svg>
