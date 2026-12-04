@@ -24,28 +24,53 @@ type FieldNode = {
 };
 
 type Palette = {
-  ice: string;
-  gold: string;
-  text: string;
+  ice: RGB;
+  gold: RGB;
+  text: RGB;
 };
+
+type RGB = [number, number, number];
 
 type ParticleHeroProps = {
   name: string;
 };
 
+function readRgb(value: string, fallback: RGB): RGB {
+  const [red, green, blue] = value.split(",").map(Number);
+  if (
+    red === undefined ||
+    green === undefined ||
+    blue === undefined ||
+    !Number.isFinite(red) ||
+    !Number.isFinite(green) ||
+    !Number.isFinite(blue)
+  ) {
+    return fallback;
+  }
+  return [red, green, blue];
+}
+
 function readPalette(): Palette {
   const styles = getComputedStyle(document.documentElement);
   return {
-    ice: styles.getPropertyValue("--ice-rgb").trim() || "168, 215, 255",
-    gold: styles.getPropertyValue("--gold-rgb").trim() || "234, 196, 119",
-    text: styles.getPropertyValue("--text-rgb").trim() || "237, 244, 245",
+    ice: readRgb(styles.getPropertyValue("--ice-rgb"), [168, 215, 255]),
+    gold: readRgb(styles.getPropertyValue("--gold-rgb"), [234, 196, 119]),
+    text: readRgb(styles.getPropertyValue("--text-rgb"), [237, 244, 245]),
   };
 }
 
 function colorForTone(tone: number, palette: Palette) {
-  if (tone > 0.93) return `rgba(${palette.gold}, 0.98)`;
-  if (tone > 0.53) return `rgba(${palette.text}, 0.96)`;
-  return `rgba(${palette.ice}, 0.98)`;
+  const centerHighlight = Math.max(0, 1 - Math.abs(tone - 0.5) * 2);
+  const red = Math.round(
+    palette.ice[0] + (palette.text[0] - palette.ice[0]) * centerHighlight,
+  );
+  const green = Math.round(
+    palette.ice[1] + (palette.text[1] - palette.ice[1]) * centerHighlight,
+  );
+  const blue = Math.round(
+    palette.ice[2] + (palette.text[2] - palette.ice[2]) * centerHighlight,
+  );
+  return `rgba(${red}, ${green}, ${blue}, 0.98)`;
 }
 
 export function ParticleHero({ name }: ParticleHeroProps) {
@@ -119,16 +144,14 @@ export function ParticleHero({ name }: ParticleHeroProps) {
       const textStart = (width - textWidth) / 2;
       maskContext.textAlign = "center";
       maskContext.textBaseline = "middle";
-      maskContext.lineJoin = "round";
-      maskContext.lineWidth = Math.max(1.7, fontSize * 0.018);
-      maskContext.strokeStyle = "#fff";
-      maskContext.strokeText(name, width / 2, height * 0.45);
+      maskContext.fillStyle = "#fff";
+      maskContext.fillText(name, width / 2, height * 0.45);
 
       const maskData = maskContext.getImageData(0, 0, mask.width, mask.height).data;
-      const sampleStep = width < 540 ? 2.5 : 3.2;
+      const sampleStep = width < 540 ? 3.2 : 3.5;
       const reducedMotion = motionPreference.matches;
-      const spreadX = width * 0.12;
-      const spreadY = height * 0.1;
+      const spreadX = width * 0.006;
+      const spreadY = height * 0.006;
       const nextParticles: Particle[] = [];
 
       for (let y = 0; y < mask.height; y += sampleStep) {
@@ -147,7 +170,7 @@ export function ParticleHero({ name }: ParticleHeroProps) {
             targetY: y,
             color: colorForTone(tone, palette),
             tone,
-            size: width < 540 ? 1.35 : 1.55,
+            size: width < 540 ? 1.55 : 1.75,
           });
         }
       }
@@ -257,12 +280,12 @@ export function ParticleHero({ name }: ParticleHeroProps) {
           const damping = Math.pow(0.82, timeStep);
           particle.vx =
             (particle.vx +
-              (particle.targetX - particle.x) * 0.035 * timeStep +
+              (particle.targetX - particle.x) * 0.045 * timeStep +
               pushX) *
             damping;
           particle.vy =
             (particle.vy +
-              (particle.targetY - particle.y) * 0.035 * timeStep +
+              (particle.targetY - particle.y) * 0.045 * timeStep +
               pushY) *
             damping;
           particle.x += particle.vx * timeStep;
@@ -284,12 +307,12 @@ export function ParticleHero({ name }: ParticleHeroProps) {
 
       context.save();
       context.globalCompositeOperation = "screen";
-      context.filter = "blur(8px) brightness(1.7)";
+      context.filter = "blur(3px) brightness(1.2)";
       context.drawImage(glowCanvas, 0, 0, width, height);
       context.restore();
 
       context.save();
-      context.globalCompositeOperation = "lighter";
+      context.globalCompositeOperation = "source-over";
       for (const particle of particles) {
         context.fillStyle = particle.color;
         context.fillRect(
@@ -304,7 +327,7 @@ export function ParticleHero({ name }: ParticleHeroProps) {
       if (
         particles.length > 0 &&
         !section.dataset.particlesReady &&
-        (reducedMotion || totalError / particles.length < 3)
+        (reducedMotion || totalError / particles.length < 1.25)
       ) {
         section.dataset.particlesReady = "true";
       }
