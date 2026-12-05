@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ProjectScreenshot from "@/components/project-screenshot";
 import SectionHeading from "@/components/section-heading";
+import { createPageMetadata } from "@/lib/seo";
 import {
   contributions,
   education,
@@ -12,10 +13,12 @@ import {
   skills,
 } from "@/lib/portfolio";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "CV & Background",
-  description: `Education, projects, skills, and experience for ${profile.name}.`,
-};
+  description:
+    "Abdullah Ahmer’s CV: Doha College education, selected subjects, programming and PCB design skills, software and hardware projects, and contributions.",
+  path: "/cv",
+});
 
 export default function CvPage() {
   return (

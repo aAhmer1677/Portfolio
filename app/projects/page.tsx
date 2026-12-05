@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import ProjectImageGallery from "@/components/project-image-gallery";
 import ProjectScreenshot from "@/components/project-screenshot";
 import SectionHeading from "@/components/section-heading";
+import { createPageMetadata } from "@/lib/seo";
 import { projects } from "@/lib/portfolio";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Projects",
   description:
-    "Software, hardware, and independent projects by Abdullah Ahmer.",
-};
+    "Software, hardware, and programming projects by Abdullah Ahmer, including VitalsOS, a custom macropad, smartwatch electronics, and Codeforces practice.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

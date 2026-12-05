@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/contact-form";
 import SectionHeading from "@/components/section-heading";
+import { createPageMetadata } from "@/lib/seo";
 import { profile } from "@/lib/portfolio";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact",
-  description: "Get in touch with Abdullah Ahmer.",
-};
+  description:
+    "Contact Abdullah Ahmer in Doha, Qatar, about computer science, mathematics, software, electronics, or his projects.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

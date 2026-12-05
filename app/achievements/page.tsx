@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import SectionHeading from "@/components/section-heading";
+import { createPageMetadata } from "@/lib/seo";
 import { achievements } from "@/lib/portfolio";
 
-export const metadata: Metadata = {
-  title: "Achievements",
-  description: "Competition results and academic recognition listed in Abdullah Ahmer's CV.",
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Maths & Coding Achievements",
+  description:
+    "Selected mathematics and coding results by Abdullah Ahmer, including UKMT Gold certificates, Waterloo distinctions, and a top-100 global result in Champion Challenge ME.",
+  path: "/achievements",
+});
 
 export default function AchievementsPage() {
   return (
