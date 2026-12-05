@@ -7,6 +7,7 @@ import RevealObserver from "@/components/reveal-observer";
 import { profile } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://abdullahahmer.vercel.app"),
   title: {
     default: "Abdullah Ahmer — Computer Science, Mathematics & Engineering",
     template: "%s — Abdullah Ahmer",

@@ -21,9 +21,6 @@ export default function ContactPage() {
       <div className="contact-layout reveal-on-scroll">
         <aside className="contact-aside">
           <span className="eyebrow">FIND ME HERE</span>
-          <a href={`mailto:info@abdullahahmer.dev`}>
-            info@abdullahahmer.dev <span aria-hidden="true">↗</span>
-          </a>
           <a href={`mailto:${profile.personalEmail}`}>
             {profile.personalEmail} <span aria-hidden="true">↗</span>
           </a>
