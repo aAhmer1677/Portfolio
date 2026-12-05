@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   },
   description: profile.summary,
   applicationName: "Abdullah Ahmer Portfolio",
+  verification: {
+    google: "MHOdblMj117OKqpAlg-2T5ajI1csrV4JcOZOsz8dwfM",
+  },
 };
 
 export default function RootLayout({
