@@ -69,13 +69,14 @@ export const projects = [
     title: "VitalsOS",
     subtitle: "Native Windows Desktop Environment",
     type: "Software systems",
-    status: "In development",
+    status: "Built and Shipped",
     description:
       "A native C++20 application for Windows 11, centred on lightweight, glassmorphic desktop widgets.",
     details:
       "Current features include live CPU, memory, GPU, network, and battery monitoring, plus a clock and system-tray workflow. Additional Studio controls remain in development.",
     stack: ["C++20", "Windows 11", "System telemetry"],
     image: "/images/projects/vitalsos-desktop.png" as string | null,
+    gallery: [],
     href: null,
   },
   {
@@ -84,13 +85,25 @@ export const projects = [
     title: "Custom macropad",
     subtitle: "Compact input hardware",
     type: "Hardware",
-    status: "Personal build",
+    status: "In development",
     description:
       "A compact macropad built as a hands-on hardware project.",
     details:
-      "The build explores physical input design and the connection between dedicated keys and everyday computer workflows.",
+      "The project brings together a custom PCB layout and CAD models for the enclosure and keycap.",
     stack: ["Macropad", "Input hardware", "Electronics"],
     image: null as string | null,
+    gallery: [
+      {
+        src: "/images/projects/macropad-layout.png",
+        alt: "KiCad layout for the custom macropad PCB",
+        caption: "PCB layout",
+      },
+      {
+        src: "/images/projects/macropad-models.png",
+        alt: "3D models for the macropad keycap, chassis, and switch",
+        caption: "Enclosure and component models",
+      },
+    ],
     href: null,
   },
   {
@@ -99,13 +112,25 @@ export const projects = [
     title: "Custom smartwatch electronics",
     subtitle: "PCB and schematic design",
     type: "Embedded electronics",
-    status: "Designing",
+    status: "In development",
     description:
       "Designing a custom smartwatch PCB in KiCad, from schematic capture and component selection through to board design.",
     details:
       "The planned system brings together an ESP32-S3, touch display, motion sensing, power-management circuitry, wireless charging, and physical controls.",
     stack: ["KiCad", "ESP32-S3", "PCB design"],
     image: null as string | null,
+    gallery: [
+      {
+        src: "/images/projects/smartwatch-pcb.png",
+        alt: "3D render of the smartwatch printed circuit board",
+        caption: "PCB render",
+      },
+      {
+        src: "/images/projects/smartwatch-strap.png",
+        alt: "3D render of the smartwatch strap design",
+        caption: "Strap concept",
+      },
+    ],
     href: null,
   },
   {
@@ -120,6 +145,7 @@ export const projects = [
     details: "Current Codeforces rating: 1478.",
     stack: ["Algorithms", "Problem-solving", "Codeforces"],
     image: null as string | null,
+    gallery: [],
     href: "https://codeforces.com/profile/Abdullah_Ahmer",
   },
 ];

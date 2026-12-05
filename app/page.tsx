@@ -7,9 +7,9 @@ import { interests, profile, projects, skills } from "@/lib/portfolio";
 const vitalsProject = projects[0];
 
 const highlights = [
-  { value: "03", label: "NRICH contributions" },
+  { value: "13+", label: "International Competitional Awards" },
   { value: "1478", label: "Codeforces rating" },
-  { value: "02", label: "Projects in development" },
+  { value: "04", label: "Projects in development" },
 ];
 
 export default function HomePage() {
@@ -202,41 +202,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-        <section
-          aria-labelledby="beyond-title"
-          className="landing-personal"
-          id="personal"
-        >
-          <div className="page-shell landing-about-layout">
-            <div className="landing-about-copy">
-              <div className="landing-section-overline">
-                <span>04 / OUTSIDE SCHOOL</span>
-              </div>
-              <h2 id="beyond-title">Outside of school.</h2>
-              <p className="landing-body-copy">
-                When I’m not studying for school, I'm either preparing for a competition, building hardware, building software or playing outside.
-              </p>
-              <div className="landing-interest-list landing-about-interests">
-                {interests.beyondAcademics.map((interest) => (
-                  <span className="landing-interest" key={interest}>
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <PortfolioPhoto
-              alt="Abdullah Ahmer working at his desk with a computer"
-              category="MY WORKSPACE"
-              className="visual-story-photo--about landing-portrait"
-              description="Working on software and electronics projects."
-              direction="right"
-              image="/images/portfolio/abdullah-at-work.png"
-              title="At my desk."
-            />
-          </div>
-        </section>
-
         <section
           aria-labelledby="contact-title"
           className="landing-contact"

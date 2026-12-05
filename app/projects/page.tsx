@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ProjectImageGallery from "@/components/project-image-gallery";
 import ProjectScreenshot from "@/components/project-screenshot";
 import SectionHeading from "@/components/section-heading";
 import { projects } from "@/lib/portfolio";
@@ -15,18 +16,20 @@ export default function ProjectsPage() {
       <div className="page-intro reveal-on-scroll">
         <SectionHeading
           eyebrow="SOFTWARE · ELECTRONICS · ALGORITHMS"
-          title="Projects & independent work"
+          title="Projects"
           description="A few projects I’m working on, plus what I practise on Codeforces. Anything unfinished is clearly marked."
         />
       </div>
       <div className="project-list">
         {projects.map((project) => (
           <article
-            className={`project-detail${project.image ? "" : " project-detail--text-only"} reveal-on-scroll`}
+            className={`project-detail${project.gallery.length > 0 || project.image ? "" : " project-detail--text-only"} reveal-on-scroll`}
             id={project.id}
             key={project.id}
           >
-            {project.image ? (
+            {project.gallery.length > 0 ? (
+              <ProjectImageGallery project={project} />
+            ) : project.image ? (
               <ProjectScreenshot placement="detail" project={project} />
             ) : null}
             <div className="project-detail-copy">
